@@ -82,7 +82,7 @@ public class Database {
             return ps.executeUpdate();
         }
     }
-    
+
     public static int borrarPelicula(int id)
             throws SQLException {
         if (id <= 0) {
@@ -95,7 +95,7 @@ public class Database {
         }
 
     }
-    
+
     public static void buscarPeliculasTitulo(String texto) throws SQLException {
         String sql = "SELECT nombre FROM pelicula WHERE nombre LIKE ?"
                 + "ORDER BY nombre ASC";
