@@ -21,7 +21,17 @@ public class PeliculasServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request,
             HttpServletResponse response) throws ServletException, IOException {
         try {
+
+            String accion = request.getParameter("accion");
+
+            if ("nueva".equals(accion)) {
+                request.getRequestDispatcher("nuevaPelicula.jsp").forward(request, response);
+                return;
+            }
+
             var peliculas = Database.obtenerPeliculas();
+            var resumen = Database.obtenerResumenVideoteca();
+            request.setAttribute("resumen", resumen);
             String editar = request.getParameter("editar");
 
             if (editar != null) {
@@ -34,6 +44,15 @@ public class PeliculasServlet extends HttpServlet {
 
             List<Pelicula> peliculasFiltradas = new ArrayList<>();
             String duracionMaxima = request.getParameter("duracionMaxima");
+
+            String buscar = request.getParameter("buscarPeliculasTitulo");
+
+            if (buscar != null) {
+                peliculas = Database.buscarPeliculasTitulo(buscar);
+                request.setAttribute("peliculas", peliculas);
+                request.getRequestDispatcher("peliculas.jsp").forward(request, response);
+                return;
+            }
 
             if (duracionMaxima == null || duracionMaxima.isBlank()) {
                 request.setAttribute("peliculas", peliculas);
@@ -79,12 +98,45 @@ public class PeliculasServlet extends HttpServlet {
                 return;
             }
 
+            if ("insertar".equals(accion)) {
+
+                String nombre = request.getParameter("nombre");
+                String genero = request.getParameter("genero");
+                String duracionTexto = request.getParameter("duracion");
+                String valoracionTexto = request.getParameter("valoracion");
+
+                if (nombre == null || nombre.isBlank()
+                        || genero == null || genero.isBlank()
+                        || duracionTexto == null || valoracionTexto == null) {
+                    response.sendError(400, "Todos los campos son obligatorios");
+                    return;
+                }
+
+                int duracion = Integer.parseInt(duracionTexto);
+                double valoracion = Double.parseDouble(valoracionTexto);
+
+                if (duracion < 20 || valoracion < 0 || valoracion > 10) {
+                    response.sendError(400, "La duración o la valoración no son válidas");
+                    return;
+                }
+
+                int resultado = Database.insertarPelicula(nombre, genero, duracion, valoracion);
+
+                if (resultado == 0) {
+                    response.sendError(500, "No se pudo insertar la película");
+                    return;
+                }
+
+                response.sendRedirect("peliculas");
+                return;
+            }
+
             int id = Integer.parseInt(request.getParameter("id"));
             String nombre = request.getParameter("nombre");
             double duracion = Double.parseDouble(request.getParameter("duracion"));
 
             if (nombre == null || nombre.isBlank() || duracion <= 0) {
-                response.sendError(400, "El título y la duración no son válidos");
+                response.sendError(400, "El ID, la duración y la valoración deben ser números válidos");
                 return;
             }
 
@@ -93,12 +145,12 @@ public class PeliculasServlet extends HttpServlet {
             response.sendRedirect("peliculas");
 
         } catch (SQLException e) {
-            log("Error al modificar o eliminar pelicula", e);
-            response.sendError(500, "No se pudo modificar o eliminar la pelicula");
+            log("Error al gestionar peliculas", e);
+            response.sendError(500, "No se pudo gestionar la pelicula");
 
         } catch (NumberFormatException e) {
             response.sendError(400, "El ID y la duración deben ser números");
         }
-    }
 
+    }
 }

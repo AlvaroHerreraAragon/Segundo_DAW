@@ -1,3 +1,4 @@
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
@@ -55,7 +56,7 @@ public class Database {
             if (rs.next()) {
                 int idPelicula = rs.getInt("id");
                 String nombre = rs.getString("nombre");
-                int duracion = rs.getInt("duracion");
+                double duracion = rs.getDouble("duracion");
 
                 Pelicula pelicula = new Pelicula(idPelicula, nombre, duracion);
                 return pelicula;
@@ -96,29 +97,68 @@ public class Database {
 
     }
 
-    public static void buscarPeliculasTitulo(String texto) throws SQLException {
-        String sql = "SELECT nombre FROM pelicula WHERE nombre LIKE ?"
+    public static List<Pelicula> buscarPeliculasTitulo(String texto) throws SQLException {
+        List<Pelicula> peliculas = new ArrayList<>();
+
+        String sql = "SELECT id, nombre, duracion FROM pelicula WHERE nombre LIKE ? "
                 + "ORDER BY nombre ASC";
 
         if (texto == null || texto.isBlank()) {
-            throw new IllegalArgumentException("Texto invalido o vacio");
+            texto = "";
         }
 
         try (Connection con = conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+
             ps.setString(1, "%" + texto + "%");
+
             ResultSet rs = ps.executeQuery();
 
-            int totalPeliculasTitulo = 0;
             while (rs.next()) {
-                System.out.println("Nombre: " + rs.getString("nombre"));
-                totalPeliculasTitulo++;
+                Pelicula pelicula = new Pelicula(
+                        rs.getInt("id"),
+                        rs.getString("nombre"),
+                        rs.getDouble("duracion")
+                );
+
+                peliculas.add(pelicula);
+            }
+        }
+
+        return peliculas;
+    }
+
+    public static ResumenVideoteca obtenerResumenVideoteca() throws SQLException {
+        String sql = "SELECT COUNT(*) AS TOTAL_PELICULAS, AVG(duracion) AS MEDIA_DURACION, MIN(duracion) AS DURACION_MINIMA, MAX(duracion) AS DURACION_MAXIMA from pelicula";
+        ResumenVideoteca resumen = null;
+
+        try (Connection con = conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                int total = rs.getInt("TOTAL_PELICULAS");
+                double mediaDuracion = rs.getDouble("MEDIA_DURACION");
+                double duracionMin = rs.getDouble("DURACION_MINIMA");
+                double duracionMax = rs.getDouble("DURACION_MAXIMA");
+
+                resumen = new ResumenVideoteca(total, mediaDuracion, duracionMin, duracionMax);
             }
 
-            if (totalPeliculasTitulo > 0) {
-                System.out.println("Total: " + totalPeliculasTitulo + " peliculas");
-            } else {
-                System.out.println("No se encontraron peliculas con esos datos");
-            }
+        }
+        return resumen;
+    }
+
+    public static int insertarPelicula(String nombre, String genero, int duracion, double valoracion) throws SQLException {
+        String sql = "INSERT INTO pelicula (nombre, genero, duracion, valoracion) VALUES (?, ?, ?, ?)";
+
+        try (Connection con = conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, nombre);
+            ps.setString(2, genero);
+            ps.setInt(3, duracion);
+            ps.setDouble(4, valoracion);
+
+            return ps.executeUpdate();
         }
     }
 

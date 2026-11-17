@@ -42,27 +42,56 @@
 
             </c:when>
 
-            <%-- Listado de películas --%>
             <c:otherwise>
 
                 <h1>Listado de películas</h1>
 
+
+                <h2>Resumen de la videoteca</h2>
+
+                <p>Número total de películas: ${resumen.total}</p>
+
+                <p>
+                    Duración media:
+                    <c:choose>
+                        <c:when test="${resumen.total == 0}">-</c:when>
+                        <c:otherwise><fmt:formatNumber value="${resumen.mediaDuracion}" pattern="#0.00"/> min</c:otherwise>
+                    </c:choose>
+                </p>
+
+                <p>
+                    Película más corta:
+                    <c:choose>
+                        <c:when test="${resumen.total == 0}">-</c:when>
+                        <c:otherwise>${resumen.duracionMin} min</c:otherwise>
+                    </c:choose>
+                </p>
+
+                <p>
+                    Película más larga:
+                    <c:choose>
+                        <c:when test="${resumen.total == 0}">-</c:when>
+                        <c:otherwise>${resumen.duracionMax} min</c:otherwise>
+                    </c:choose>
+                </p>
+
                 <table border="1" cellpadding="8">
 
                     <form action="peliculas" method="GET">
-                        <label>Duracion Maxima</label>
+                        <label>Duracion Maxima: </label>
                         <input type="text" id="duracionMaxima" name="duracionMaxima">
                         <input type="submit" value="Filtrar">
                     </form>
-                    <br>
-                    <a href="peliculas">Mostrar todas</a>
-                    <br>
-                    
+                    <br><br>
                     <form action="peliculas" method="GET">
-                        <label>Buscar por titulo</label>
+                        <label>Buscar por titulo: </label>
                         <input type="text" id="buscarPeliculasTitulo" name="buscarPeliculasTitulo">
                         <input type="submit" value="Buscar">
                     </form>
+
+                    <br><br>
+                    <a href="peliculas">Mostrar todas</a>
+                    <br><br>
 
                     <tr>
                         <th>ID</th>
@@ -110,6 +139,10 @@
                 </table>
 
                 <br>
+
+                <a href="${pageContext.request.contextPath}/peliculas?accion=nueva">
+                    Nueva película
+                </a>
 
                 <p>Numero total de peliculas: ${peliculas.size()}</p>
 
