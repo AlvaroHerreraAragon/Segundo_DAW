@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
         * {
             box-sizing: border-box;
@@ -35,7 +36,6 @@
             flex-wrap: wrap;
             justify-content: center;
             gap: 18px;
-
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -44,6 +44,14 @@
         nav a {
             color: white;
             text-decoration: none;
+            border-radius: 6px;
+
+        }
+
+        nav a:hover {
+            background-color: #071a39;
+            color: white;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
         }
 
         main {
@@ -85,7 +93,57 @@
             max-width: 100%;
             height: auto;
             margin: 15px auto;
+            border: 1px solid #1f2937;
             border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            padding: 30px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+        }
+
+        .modal img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        #volverArriba {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #1e3a8a;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 12px 18px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(30, 64, 175, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        #volverArriba:hover {
+            background-color: #3b82f6;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(30, 64, 175, 0.25);
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
     </style>
 </head>
@@ -95,6 +153,7 @@
         <h1>Apache Tomcat 10.1 en Windows 11</h1>
         <p>Instalación y configuración para ejecutar una aplicación web Java.</p>
     </header>
+
     <nav>
         <a href="index.html">Inicio</a>
         <a href="#requisitos">Requisitos</a>
@@ -102,6 +161,7 @@
         <a href="#instalacion">Instalación y configuración</a>
         <a href="#prueba">Prueba de funcionamiento</a>
     </nav>
+
     <main>
         <section>
             <h2>1. ¿Qué es Apache Tomcat?</h2>
@@ -119,6 +179,7 @@
                 <li>Conexión a Internet para descargar el software.</li>
                 <li>Java JDK 21. Tomcat 10.1 requiere Java 11 o una versión posterior.</li>
             </ul>
+
             <h3>Instalar y comprobar Java</h3>
             <ol>
                 <li>Descarga el JDK desde la página oficial de <a href="https://adoptium.net/temurin/releases/">Eclipse
@@ -126,15 +187,20 @@
                 <li>Ejecuta el instalador y completa la instalación.</li>
                 <li>Abre el Símbolo del sistema (CMD) y ejecuta:</li>
             </ol>
-            <pre><code>java -version 
+
+            <pre><code>java -version
 javac -version</code></pre>
+
             <p>
                 Los comandos deben mostrar la versión instalada. Si no se reconocen, configura las variables de entorno
                 de Java: crea <code>JAVA_HOME</code> con la ruta de la carpeta del JDK y añade
-                <code>%JAVA_HOME%\\bin</code> a la variable <code>Path</code>. Abre un CMD nuevo y vuelve a comprobar
+                <code>%JAVA_HOME%\bin</code> a la variable <code>Path</code>. Abre un CMD nuevo y vuelve a comprobar
                 los comandos.
             </p>
-            <p class="captura"><img class="captura-img" src="imagenes/imagen1.png" alt="Versión de Java instalada"></p>
+
+            <p class="captura">
+                <img class="captura-img" src="imagenes/imagen1.png" alt="Versión de Java instalada">
+            </p>
         </section>
 
         <section id="descarga">
@@ -145,7 +211,9 @@ javac -version</code></pre>
                 <li>Busca la versión 10.1 y el apartado de distribuciones binarias para Windows.</li>
                 <li>Descarga el instalador de Windows con extensión <code>.exe</code>.</li>
             </ol>
-            <p class="captura"><img class="captura-img" src="imagenes/imagen2.png" alt="Pagina para descargar Tomcat">
+
+            <p class="captura">
+                <img class="captura-img" src="imagenes/imagen2.png" alt="Página para descargar Tomcat">
             </p>
         </section>
 
@@ -160,11 +228,16 @@ javac -version</code></pre>
                 <li>Selecciona la carpeta de instalación y termina el asistente. Inicia el servicio de Tomcat si el
                     instalador ofrece esa opción.</li>
             </ol>
+
             <h3>Comprobar que el servidor está iniciado</h3>
             <p>Abre un navegador y visita:</p>
+
             <pre><code>http://localhost:8080/</code></pre>
+
             <p>Si aparece la página de bienvenida de Apache Tomcat, el servidor está funcionando.</p>
-            <p class="captura"><img class="captura-img" src="imagenes/imagen3.png" alt="Pagina de bienvenida Tomcat">
+
+            <p class="captura">
+                <img class="captura-img" src="imagenes/imagen3.png" alt="Página de bienvenida Tomcat">
             </p>
         </section>
 
@@ -178,6 +251,7 @@ javac -version</code></pre>
                 </li>
                 <li>Copia este contenido en el archivo y guárdalo:</li>
             </ol>
+
             <pre><code>&lt;%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %&gt;
 &lt;!DOCTYPE html&gt;
 &lt;html lang="es"&gt;
@@ -193,23 +267,63 @@ javac -version</code></pre>
     &lt;p&gt;&lt;%= mensaje %&gt;&lt;/p&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
+
             <p>Abre esta dirección en el navegador:</p>
+
             <pre><code>http://localhost:8080/PruebaJava/</code></pre>
-            <p>Debe aparecer el encabezado «Tomcat funciona correctamente» y el mensaje generado mediante código Java.
-                Esto comprueba que Tomcat está ejecutando una página JSP.</p>
-            <p class="captura"><img class="captura-img" src="imagenes/imagen4.png"
-                    alt="Comprobacion del funcionamiento de Tomcat"></p>
+
+            <p>
+                Debe aparecer el encabezado «Tomcat funciona correctamente» y el mensaje generado mediante código Java.
+                Esto comprueba que Tomcat está ejecutando una página JSP.
+            </p>
+
+            <p class="captura">
+                <img class="captura-img" src="imagenes/imagen4.png" alt="Comprobación del funcionamiento de Tomcat">
+            </p>
         </section>
 
         <section>
             <h2>Fuentes oficiales</h2>
             <ul>
-                <li><a href="https://tomcat.apache.org/download-10.cgi">Descarga de Apache Tomcat 10</a></li>
-                <li><a href="https://tomcat.apache.org/tomcat-10.1-doc/">Documentación de Apache Tomcat 10.1</a></li>
-                <li><a href="https://adoptium.net/temurin/releases/">Descarga de Java JDK (Eclipse Temurin)</a></li>
+                <li><a href="https://tomcat.apache.org/download-10.cgi" target="_blank">Descarga de Apache Tomcat 10</a>
+                </li>
+                <li><a href="https://tomcat.apache.org/tomcat-10.1-doc/" target="_blank">Documentación de Apache Tomcat
+                        10.1</a></li>
+                <li><a href="https://adoptium.net/temurin/releases/" target="_blank">Descarga de Java JDK (Eclipse
+                        Temurin)</a></li>
             </ul>
         </section>
     </main>
+
+    <div id="modal" class="modal">
+        <img id="imagenAmpliada" src="" alt="Imagen ampliada">
+    </div>
+
+    <script>
+        var imagenes = document.querySelectorAll(".captura-img");
+        var modal = document.getElementById("modal");
+        var imagenAmpliada = document.getElementById("imagenAmpliada");
+
+        for (var i = 0; i < imagenes.length; i++) {
+            imagenes[i].onclick = function () {
+                imagenAmpliada.src = this.src;
+                modal.style.display = "flex";
+            };
+        }
+
+        modal.onclick = function () {
+            modal.style.display = "none";
+        };
+
+        document.onkeydown = function (evento) {
+            if (evento.key === "Escape") {
+                modal.style.display = "none";
+            }
+        };
+    </script>
+    <button id="volverArriba" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        ↑
+    </button>
 </body>
 
 </html>
