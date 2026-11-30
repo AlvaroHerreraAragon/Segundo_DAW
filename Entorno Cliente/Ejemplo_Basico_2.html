@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <style type="text/css">
+        /* TENEMOS QUE DARLE UN TAMAÑO AL DIV QUE CONTIENE EL MAPA. SI NO, NO SE VERÁ  */
+        #divmapa {
+            width: 700px;
+            height: 700px;
+            border: 1px solid blue;
+        }
+    </style>
+
+    <title>API v3 de Google Maps. Ejemplo Básico 2</title>
+
+    <script type="text/javascript"
+        src="http://maps.google.com/maps/api/js?loading=async&key=AIzaSyB-BvJjmHqVKCAtwE4XrZ1V1N0BHs9-msY&libraries=marker"></script>
+
+    <script type="text/javascript">
+
+        function CargarMapa() {
+
+            // Creamos una referencia al lugar donde vamos a meter el mapa.
+            var divMapa = document.getElementById("divmapa");
+
+            // Guardamos la posición (el centro) en una variable.
+            var centro = new google.maps.LatLng(37.48662911408735, -5.94414592942432);
+
+            // Creamos las opciones.
+            var opciones = {
+                center: centro,
+                zoom: 17,
+                mapId: "Uno"
+            };
+
+            // Dibujamos el mapa.
+            var mapa = new google.maps.Map(divMapa, opciones);
+
+            // Le colocamos un marcador.
+            var marcador = new google.maps.marker.AdvancedMarkerElement({
+                position: centro,
+                map: mapa,
+                title: "Mi casa"
+            });
+
+            //  Le ponemos una ventanica de información:
+            var infowindow = new google.maps.InfoWindow({
+                map: mapa,
+                position: new google.maps.LatLng(37.49049230593628, -5.941839071770026),
+                content: 'Este era mi instituto'
+            });
+
+        }
+
+    </script>
+</head>
+
+<body>
+    <h3>API v3 de Google Maps. Ejemplo Básico 2</h3>
+    <h5>En esta versión, le introducimos un marcador.</h5>
+    <p>
+        <button id="btCargarMapa" onclick="CargarMapa()">Cargar Mapa</button>
+    </p>
+    <p>
+    <div id="divmapa">
+        Aquí pondremos el mapa
+    </div>
+    </p>
+</body>
+
+</html>

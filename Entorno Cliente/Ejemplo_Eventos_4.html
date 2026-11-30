@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+
+    <style type="text/css">
+        /* TENEMOS QUE DARLE UN TAMAÑO AL DIV QUE CONTIENE EL MAPA. SI NO, NO SE VERÁ */
+        #divmapa {
+            width: 700px;
+            height: 700px;
+            border: 1px solid blue;
+        }
+    </style>
+
+    <title>API v3 de Google Maps. Ejemplo Eventos 3</title>
+
+    <script type="text/javascript">
+
+        var ventanas = [];
+
+        function CargarMapa() {
+
+            var opciones = {
+                center: new google.maps.LatLng(37.38401559912647, -5.970591291780625),
+                zoom: 17
+            };
+
+            var mapa = new google.maps.Map(document.getElementById("divmapa"), opciones);
+
+            google.maps.event.addListener(mapa, 'click', function (e) {
+                ponVentana(e.latLng, mapa);
+            });
+
+            google.maps.event.addListener(mapa, 'zoom_changed', function () {
+
+                for (var i = 0; i < ventanas.length; i++) {
+                    ventanas[i].setContent(
+                        "Latitud: " + ventanas[i].pos.lat() +
+                        "<br />Longitud: " + ventanas[i].pos.lng() +
+                        "<br />Nivel de Zoom: " + mapa.getZoom()
+                    );
+
+                }
+
+            });
+
+        } // CargarMapa()
+
+
+        function ponVentana(pos, mapica) {
+
+            var infowindow = new google.maps.InfoWindow();
+
+            infowindow.pos = pos;
+
+            var zoom = mapica.getZoom();
+
+            infowindow.setContent(
+                "Latitud: " + pos.lat() +
+                "<br />Longitud: " + pos.lng() +
+                "<br />Nivel de Zoom: " + zoom
+            );
+
+            infowindow.setPosition(pos);
+
+            ventanas.push(infowindow);
+
+            infowindow.open(mapica);
+
+        }
+
+
+    </script>
+
+    <script async
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB-BvJjmHqVKCAtwE4XrZ1V1N0BHs9-msY&callback=CargarMapa&loading=async">
+        </script>
+
+</head>
+
+<body>
+
+    <h3>API v3 de Google Maps. Ejemplo Eventos 3</h3>
+
+    <h5>En esta versión, le añadimos un evento al MAPA.</h5>
+
+    <p>
+        El evento consiste en poner una ventana de información
+        con las coordenadas y el zoom allí donde el usuario ha hecho click.
+    </p>
+
+    <div id="divmapa">
+        Aquí pondremos el mapa
+    </div>
+
+</body>
+
+</html>
