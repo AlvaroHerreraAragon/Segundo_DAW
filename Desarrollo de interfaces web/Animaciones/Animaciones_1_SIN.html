@@ -1,35 +1,85 @@
 <!DOCTYPE html>
 <html>
-	<head>
-		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-		<title>Plantilla</title>
-		<style type="text/css">
-			
 
-		</style>
-		
-	</head>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Plantilla</title>
 
-	<body>
+    <style type="text/css">
+        body {
+            background-color: white;
+            overflow: hidden;
+        }
 
-		<div id="d1" class="prueba1">
-			<p>
-				Hace mucho tiempo, en una galaxia lejana, muy lejana.
-			</p>
-		</div>
-		
-		<div id="d2" class="prueba1">
-			<p>
-				Hace mucho tiempo, en una galaxia lejana, muy lejana.
-			</p>
-		</div>
-		
-		<div id="d3" class="prueba1">
-			<p>
-				Hace mucho tiempo, en una galaxia lejana, muy lejana.
-			</p>
-		</div>
-		
-	</body>
+        .prueba1 {
+            position: absolute;
+            width: 100px;
+            padding: 5px;
+            background-color: black;
+            color: yellow;
+            text-align: center;
+            left: 0;
+
+            animation: movimiento 5s linear infinite alternate;
+        }
+
+        #d1 {
+            top: 50px;
+            animation-delay: 0s;
+        }
+
+        #d2 {
+            top: 50px;
+            animation-delay: 0.5s;
+        }
+
+        #d3 {
+            top: 50px;
+            animation-delay: 1s;
+        }
+
+        @keyframes movimiento {
+
+            0% {
+                transform: translateX(0) rotate(0deg);
+                filter: blur(0px);
+            }
+
+            50% {
+                transform: translateX(calc((100vw - 170px) / 2)) rotate(180deg);
+                filter: blur(5px);
+            }
+
+            100% {
+                transform: translateX(calc(100vw - 170px)) rotate(360deg);
+                filter: blur(0px);
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="d1" class="prueba1">
+        <p>
+            Hace mucho tiempo, en una galaxia lejana, muy lejana.
+        </p>
+    </div>
+
+    <div id="d2" class="prueba1">
+        <p>
+            Hace mucho tiempo, en una galaxia lejana, muy lejana.
+        </p>
+    </div>
+
+    <div id="d3" class="prueba1">
+        <p>
+            Hace mucho tiempo, en una galaxia lejana, muy lejana.
+        </p>
+    </div>
+
+</body>
 
 </html>
